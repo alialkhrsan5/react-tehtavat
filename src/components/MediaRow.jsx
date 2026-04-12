@@ -1,9 +1,6 @@
-import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 
-const MediaRow = (props) => {
-  const { item } = props;
-
+const MediaRow = ({ item }) => {
   return (
     <tr>
       <td>
@@ -12,17 +9,17 @@ const MediaRow = (props) => {
       <td>{item.title}</td>
       <td>{item.description}</td>
       <td>{new Date(item.created_at).toLocaleString('fi-FI')}</td>
-      <td>{item.filesize}</td>
+      <td>{(item.filesize / 1024).toFixed(2)} KB</td>
       <td>{item.media_type}</td>
+      {/* Näytetään haettu käyttäjänimi tässä */}
+      <td>{item.username}</td>
       <td>
-        <Link to="/single" state={{ item }}>Näytä</Link>
+        <Link to="/single" state={{ item }}>
+          Näytä
+        </Link>
       </td>
     </tr>
   );
-};
-
-MediaRow.propTypes = {
-  item: PropTypes.object.isRequired,
 };
 
 export default MediaRow;

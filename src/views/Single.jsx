@@ -1,11 +1,9 @@
 import { useLocation, useNavigate } from 'react-router';
 
 const Single = () => {
-  // useLocation()-koukulla saamme kiinni tiedot, jotka Link lähetti
   const { state } = useLocation();
   const item = state.item;
 
-  // useNavigate()-koukulla voimme tehdä "Takaisin"-napin
   const navigate = useNavigate();
 
   return (
