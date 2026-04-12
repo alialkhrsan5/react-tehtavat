@@ -1,6 +1,12 @@
+// Tuodaan useState-työkalu Reactista
+import { useState } from 'react';
 import MediaRow from './MediaRow';
+import SingleView from './SingleView';
 
 const Home = () => {
+  // Luodaan tila 'selectedItem', jonka oletusarvo on null (mitään ei ole valittu)
+  const [selectedItem, setSelectedItem] = useState(null);
+
   const mediaArray = [
     {
       media_id: 8,
@@ -50,14 +56,25 @@ const Home = () => {
             <th>Created</th>
             <th>Size</th>
             <th>Type</th>
+            <th>Actions</th> {/* Lisättiin uusi otsikko napille */}
           </tr>
         </thead>
         <tbody>
           {mediaArray.map((item) => (
-            <MediaRow key={item.media_id} item={item} />
+            // Lähetetään setSelectedItem funktiona myös MediaRow:lle
+            <MediaRow
+              key={item.media_id}
+              item={item}
+              setSelectedItem={setSelectedItem}
+            />
           ))}
         </tbody>
       </table>
+
+      {/* Ehdollinen renderöinti: SingleView näytetään vain, jos selectedItem ei ole null */}
+      {selectedItem && (
+        <SingleView item={selectedItem} setSelectedItem={setSelectedItem} />
+      )}
     </>
   );
 };
