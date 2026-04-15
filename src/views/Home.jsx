@@ -1,34 +1,8 @@
-import { useState, useEffect } from 'react';
 import MediaRow from '../components/MediaRow';
-import { fetchData } from '../utils/fetchData';
+import { useMedia } from '../hooks/apiHooks';
 
 const Home = () => {
-  const [mediaArray, setMediaArray] = useState([]);
-
-  const getMedia = async () => {
-    try {
-
-      const mediaJson = await fetchData(import.meta.env.VITE_MEDIA_API + '/media');
-      const mediaWithUser = await Promise.all(
-        mediaJson.map(async (item) => {
-          const userJson = await fetchData(
-            import.meta.env.VITE_AUTH_API + '/users/' + item.user_id
-          );
-
-          return { ...item, username: userJson.username };
-        })
-      );
-
-
-      setMediaArray(mediaWithUser);
-    } catch (error) {
-      console.error('Error fetching media:', error);
-    }
-  };
-
-  useEffect(() => {
-    getMedia();
-  }, []);
+  const { mediaArray } = useMedia();
 
   return (
     <>
@@ -42,7 +16,6 @@ const Home = () => {
             <th>Created</th>
             <th>Size</th>
             <th>Type</th>
-            {/* Uusi sarake otsikoihin */}
             <th>Owner</th>
             <th>Actions</th>
           </tr>
