@@ -1,10 +1,7 @@
 import useForm from '../hooks/formHooks';
-import { useAuthentication } from '../hooks/apiHooks';
-import { useNavigate } from 'react-router-dom';
-
+import { useUserContext } from '../hooks/contextHooks';
 const LoginForm = () => {
-  const { postLogin } = useAuthentication();
-  const navigate = useNavigate();
+  const { handleLogin } = useUserContext();
 
   const initValues = {
     username: '',
@@ -14,16 +11,8 @@ const LoginForm = () => {
   const { inputs, handleInputChange, handleSubmit } = useForm(doLogin, initValues);
 
   async function doLogin() {
-    console.log('Lomake lähetetty! Syötetyt tiedot:', inputs);
     try {
-      const userData = await postLogin(inputs);
-      console.log('Palvelimen vastaus kirjautumiseen:', userData);
-
-      if (userData && userData.token) {
-        localStorage.setItem('token', userData.token);
-
-        navigate('/');
-      }
+      await handleLogin(inputs);
     } catch (error) {
       console.error('Kirjautuminen epäonnistui:', error.message);
     }

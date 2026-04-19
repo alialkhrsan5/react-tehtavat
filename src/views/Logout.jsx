@@ -1,10 +1,15 @@
+import { useEffect } from 'react';
+import { useUserContext } from '../hooks/contextHooks';
+
 const Logout = () => {
-  return (
-    <div>
-      <h1>Kirjaudu ulos</h1>
-      <p>Olet kirjautumassa ulos järjestelmästä...</p>
-    </div>
-  );
+  const { handleLogout } = useUserContext();
+
+  // useEffect ajaa tämän koodin automaattisesti kerran
+  useEffect(() => {
+    handleLogout();
+  }, []);
+
+  return <p>Kirjaudutaan ulos...</p>;
 };
 
 export default Logout;
