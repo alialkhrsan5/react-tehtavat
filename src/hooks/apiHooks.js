@@ -27,5 +27,43 @@ const useMedia = () => {
 
   return { mediaArray };
 };
+const useAuthentication = () => {
+  const postLogin = async (inputs) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    };
+    try {
+      const loginResult = await fetchData(import.meta.env.VITE_AUTH_API + '/auth/login', fetchOptions);
+      return loginResult;
+    } catch (error) {
+      console.error('Kirjautumisvirhe:', error.message);
+    }
+  };
 
-export { useMedia };
+  return { postLogin };
+};
+const useUser = () => {
+  const getUserByToken = async (token) => {
+    const fetchOptions = {
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+    try {
+      const userData = await fetchData(
+        import.meta.env.VITE_AUTH_API + '/users/token',
+        fetchOptions
+      );
+      return userData;
+    } catch (error) {
+      console.error('Virhe käyttäjätietojen haussa:', error.message);
+    }
+  };
+
+  return { getUserByToken };
+};
+export { useMedia, useAuthentication, useUser };
