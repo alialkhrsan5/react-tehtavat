@@ -11,8 +11,8 @@ const Layout = () => {
 
   return (
     <>
-      <nav style={{ padding: '10px', borderBottom: '1px solid #ccc', marginBottom: '20px' }}>
-        <ul style={{ listStyle: 'none', display: 'flex', gap: '15px', padding: 0, alignItems: 'center' }}>
+      <nav className="p-3 border-b border-gray-300 mb-5">
+        <ul className="flex gap-4 items-center *:text-blue-600 *:font-semibold hover:*:text-blue-800">
           <li><Link to="/">Home</Link></li>
 
           {user ? (
@@ -20,8 +20,7 @@ const Layout = () => {
               <li><Link to="/profile">Profile</Link></li>
               <li><Link to="/upload">Upload</Link></li>
               <li><Link to="/logout">Logout</Link></li>
-              {/* Näytetään käyttäjän nimi, jotta tiedetään kuka on sisällä */}
-              <li style={{ marginLeft: 'auto', fontWeight: 'bold' }}>
+              <li className="ml-auto text-black !font-bold">
                 Käyttäjä: {user.username}
               </li>
             </>
@@ -31,7 +30,7 @@ const Layout = () => {
         </ul>
       </nav>
 
-      <main>
+      <main className="p-4">
         <Outlet />
       </main>
     </>

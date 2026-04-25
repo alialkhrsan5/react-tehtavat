@@ -4,7 +4,6 @@ import { useUserContext } from '../hooks/contextHooks';
 const Logout = () => {
   const { handleLogout } = useUserContext();
 
-  // useEffect ajaa tämän koodin automaattisesti kerran
   useEffect(() => {
     handleLogout();
   }, []);

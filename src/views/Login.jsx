@@ -3,25 +3,21 @@ import LoginForm from '../components/LoginForm';
 import RegisterForm from '../components/RegisterForm';
 
 const Login = () => {
-  const [isLogin, setIsLogin] = useState(true);
-
-  // Funktio, joka vaihtaa tilaa napin painalluksesta
-  const toggleForm = () => {
-    setIsLogin(!isLogin);
-  };
+  const [toggle, setToggle] = useState(true);
 
   return (
-    <>
-      {/* Jos isLogin on true, näytä LoginForm. Muuten näytä RegisterForm */}
-      {isLogin ? <LoginForm /> : <RegisterForm />}
+    <div className="flex flex-col items-center justify-center mt-10">
 
-      <br />
+      {toggle ? <LoginForm /> : <RegisterForm />}
 
-      {/* Nappi, joka vaihtaa tilaa */}
-      <button onClick={toggleForm} style={{ marginTop: '20px', padding: '10px' }}>
-        {isLogin ? 'Ei vielä tunnusta? Rekisteröidy tästä' : 'Onko sinulla jo tunnus? Kirjaudu sisään'}
+      <button
+        className="mt-6 text-blue-400 hover:text-blue-300 font-medium underline"
+        onClick={() => setToggle(!toggle)}
+      >
+        {toggle ? 'Ei vielä tunnusta? Rekisteröidy tästä' : 'Onko sinulla jo tunnus? Kirjaudu sisään'}
       </button>
-    </>
+
+    </div>
   );
 };
 

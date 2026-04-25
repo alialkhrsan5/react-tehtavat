@@ -41,7 +41,38 @@ const useMedia = () => {
     }
   };
 
-  return { mediaArray, postMedia };
+  // UUSI FUNKTIO 1: Poistetaan media (Lab 2, vaihe 8)
+  const deleteMedia = async (id, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+    try {
+      return await fetchData(import.meta.env.VITE_MEDIA_API + '/media/' + id, fetchOptions);
+    } catch (error) {
+      console.error('deleteMedia error', error.message);
+    }
+  };
+
+  const modifyMedia = async (data, id, token) => {
+    const fetchOptions = {
+      method: 'PUT',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    };
+    try {
+      return await fetchData(import.meta.env.VITE_MEDIA_API + '/media/' + id, fetchOptions);
+    } catch (error) {
+      console.error('modifyMedia error', error.message);
+    }
+  };
+
+  return { mediaArray, postMedia, deleteMedia, modifyMedia };
 };
 
 const useFile = () => {
@@ -108,5 +139,56 @@ const useUser = () => {
   };
   return { getUserByToken, postUser };
 };
+const useLike = () => {
+  const postLike = async (media_id, token) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ media_id }),
+    };
+    try {
+      return await fetchData(import.meta.env.VITE_MEDIA_API + '/likes', fetchOptions);
+    } catch (error) {
+      console.error('postLike error', error.message);
+    }
+  };
 
-export { useMedia, useAuthentication, useUser, useFile };
+  const deleteLike = async (like_id, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: { Authorization: 'Bearer ' + token },
+    };
+    try {
+      return await fetchData(import.meta.env.VITE_MEDIA_API + '/likes/' + like_id, fetchOptions);
+    } catch (error) {
+      console.error('deleteLike error', error.message);
+    }
+  };
+
+  const getLikeCountByMediaId = async (media_id) => {
+    try {
+      return await fetchData(import.meta.env.VITE_MEDIA_API + '/likes/count/' + media_id);
+    } catch (error) {
+      console.error('getLikeCountByMediaId error', error.message);
+    }
+  };
+
+  const getLikeByUser = async (media_id, token) => {
+    const fetchOptions = {
+      headers: { Authorization: 'Bearer ' + token },
+    };
+    try {
+
+      const url = import.meta.env.VITE_MEDIA_API + '/likes/bymedia/user/' + media_id;
+      return await fetchData(url, fetchOptions);
+    } catch (error) {
+      console.error('getLikeByUser error', error.message);
+    }
+  };
+
+  return { postLike, deleteLike, getLikeCountByMediaId, getLikeByUser };
+};
+export { useMedia, useAuthentication, useUser, useFile, useLike };
